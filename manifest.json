@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Context Carrier",
+  "version": "1.0.0",
+  "description": "Extract and compress your Claude conversation to continue in a new chat",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
